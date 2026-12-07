@@ -1,0 +1,333 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Gilda Display", "Georgia", "Cambria", "Noto Serif Bengali", serif;
+  --font-serif: "Gilda Display", "Georgia", "Cambria", "Noto Serif Bengali", serif;
+}
+
+:root {
+  --background: #f7d9c6;
+  --foreground: #1d1a1c;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  overscroll-behavior-y: contain;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+.dark {
+  --background: #0c1017;
+  --foreground: #f4f4f5;
+}
+
+.home-peach-surface,
+.app-peach-surface {
+  background: linear-gradient(
+    to bottom,
+    #f7d9c6 0%,
+    #f7d9c6 115vh,
+    #fbe7da 175vh,
+    #fdf0e7 100%
+  );
+}
+
+.dark .home-peach-surface,
+.dark .app-peach-surface {
+  background: linear-gradient(
+    to bottom,
+    #0c1017 0%,
+    #0f172a 115vh,
+    #0c1017 100%
+  );
+}
+
+.editorial-card {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 36px rgba(68, 36, 24, 0.08);
+}
+
+.dark .editorial-card {
+  border-color: rgba(51, 65, 85, 0.75);
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+.font-display-hero,
+.font-editorial-serif {
+  font-family: "Gilda Display", "Georgia", "Cambria", "Noto Serif Bengali", serif;
+}
+
+.hero-word-gradient {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.84) 40%,
+    rgba(255, 255, 255, 0.34) 74%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes wordRise {
+  0% {
+    transform: translateY(108%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.11) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes cloudFront {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1.02);
+  }
+}
+
+@keyframes cloudBack {
+  0% {
+    transform: translate3d(3%, 0, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-3.5%, 1.2%, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(3%, 0, 0) scale(1.06);
+  }
+}
+
+@keyframes capReveal {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-word-rise {
+  animation: wordRise 1.05s var(--out) both;
+}
+
+.animate-ken-burns {
+  animation: kenBurns 12s linear infinite alternate;
+}
+
+.animate-cloud-front {
+  animation: cloudFront 28s ease-in-out infinite;
+}
+
+.animate-cloud-back {
+  animation: cloudBack 38s ease-in-out infinite;
+}
+
+.animate-cap-reveal {
+  animation: capReveal 0.72s var(--out) both;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #f7d9c6;
+}
+
+html.dark {
+  background: #0c1017;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Gilda Display", "Georgia", "Cambria", "Noto Serif Bengali", serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes sectionEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+    clip-path: inset(0 0 0 18%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0%);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.48s var(--out) both;
+}
+
+.animate-section-enter {
+  animation: sectionEnter 0.85s var(--ease) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-soft-pulse {
+  animation: softPulse 2.8s ease-in-out infinite;
+}
+
+/* Subtle editorial topographic map contour background */
+.topo-surface {
+  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 40c22-18 46-14 68 4s44 20 68 2M-8 90c26-16 52-10 74 8s46 16 74-4M10 138c20-14 48-12 72 4s46 14 70-2' fill='none' stroke='%230f766e' stroke-opacity='0.06' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+.dark .topo-surface {
+  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 40c22-18 46-14 68 4s44 20 68 2M-8 90c26-16 52-10 74 8s46 16 74-4M10 138c20-14 48-12 72 4s46 14 70-2' fill='none' stroke='%232dd4bf' stroke-opacity='0.06' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-slide-up,
+  .animate-fade-in,
+  .animate-soft-pulse,
+  .animate-word-rise,
+  .animate-ken-burns,
+  .animate-cloud-front,
+  .animate-cloud-back,
+  .animate-cap-reveal {
+    animation: none !important;
+  }
+}
+
+/* Ensure Leaflet map containers stack cleanly under modals/headers */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+  background: #e7e5e4;
+}
+
+.dark .leaflet-container {
+  background: #0f172a;
+}
+
+.dark .map-dark-tiles .leaflet-tile-pane {
+  filter: brightness(0.86) contrast(1.06);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 12px 28px -6px rgb(15 23 42 / 0.16), 0 4px 12px -4px rgb(15 23 42 / 0.08);
+  padding: 4px;
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
+
+.custom-numbered-marker {
+  background: transparent;
+  border: none;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+    size: A4 portrait;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
