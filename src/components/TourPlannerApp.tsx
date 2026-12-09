@@ -477,7 +477,16 @@ export function TourPlannerApp({
           y += 6;
         }
 
-        doc.save(`ghureberai-${plan.destination.id}.pdf`);
+        const pdfBlob = doc.output('blob');
+        const blobUrl = URL.createObjectURL(pdfBlob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = `ghureberai-${plan.destination.id}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.open(blobUrl, '_blank');
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
         showToast(
           lang === 'bn'
             ? 'পিডিএফ ডাউনলোড সম্পন্ন হয়েছে!'
