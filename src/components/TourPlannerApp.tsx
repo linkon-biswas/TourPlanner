@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
+import { jsPDF } from 'jspdf';
 import {
   ArrowLeft,
   Bookmark,
@@ -421,7 +422,7 @@ export function TourPlannerApp({
     }
   };
 
-  const handlePrintPdf = async () => {
+  const handlePrintPdf = () => {
     if (typeof window === 'undefined' || !plan) return;
 
     const isMobileDevice =
@@ -430,7 +431,6 @@ export function TourPlannerApp({
 
     if (isMobileDevice) {
       try {
-        const { jsPDF } = await import('jspdf');
         const doc = new jsPDF({ unit: 'pt', format: 'a4' });
         const pageWidth = doc.internal.pageSize.getWidth();
         const pageHeight = doc.internal.pageSize.getHeight();
