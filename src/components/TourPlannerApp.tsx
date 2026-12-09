@@ -430,72 +430,15 @@ export function TourPlannerApp({
       /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 
     if (isMobileDevice) {
-      try {
-        const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-        const pageWidth = doc.internal.pageSize.getWidth();
-        const pageHeight = doc.internal.pageSize.getHeight();
-        const margin = 40;
-        const maxWidth = pageWidth - margin * 2;
-        let y = 48;
-
-        const addLine = (
-          text: string,
-          fontSize: number,
-          bold = false,
-          gapAfter = 6,
-        ) => {
-          doc.setFont('helvetica', bold ? 'bold' : 'normal');
-          doc.setFontSize(fontSize);
-          const lines = doc.splitTextToSize(text, maxWidth) as string[];
-          for (const line of lines) {
-            if (y > pageHeight - 48) {
-              doc.addPage();
-              y = 48;
-            }
-            doc.text(line, margin, y);
-            y += fontSize * 1.35;
-          }
-          y += gapAfter;
-        };
-
-        addLine(`GhureBerai - ${plan.destination.name}`, 18, true, 4);
-        addLine(
-          `${plan.days.length} ${plan.days.length === 1 ? 'Day' : 'Days'} · ${plan.destination.region}`,
-          11,
-          false,
-          14,
-        );
-
-        for (const day of plan.days) {
-          addLine(`Day ${day.dayNumber} - ${day.title}`, 13, true, 4);
-          day.stops.forEach((s, idx) => {
-            addLine(`${idx + 1}. ${s.title} (${s.timeRange})`, 11, true, 2);
-            if (s.description) {
-              addLine(s.description, 10, false, 6);
-            }
-          });
-          y += 6;
-        }
-
-        const pdfBlob = doc.output('blob');
-        const blobUrl = URL.createObjectURL(pdfBlob);
-        const link = document.createElement('a');
-        link.href = blobUrl;
-        link.download = `ghureberai-${plan.destination.id}.pdf`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        window.open(blobUrl, '_blank');
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-        showToast(
-          lang === 'bn'
-            ? 'পিডিএফ ডাউনলোড সম্পন্ন হয়েছে!'
-            : 'PDF downloaded!',
-        );
-        return;
-      } catch {
-        // Fallback to print if PDF generation fails
-      }
+      const params = new URLSearchParams({
+        dest: plan.destination.id,
+        days: String(input.days),
+        nights: String(input.nights),
+        startDate: input.startDate ?? defaultStartDate,
+        trimDistant: trimDistant ? '1' : '0',
+      });
+      window.location.href = `/api/pdf?${params.toString()}`;
+      return;
     }
 
     try {
