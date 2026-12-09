@@ -421,7 +421,7 @@ export function TourPlannerApp({
     }
   };
 
-  const handlePrintPdf = () => {
+  const handlePrintPdf = async () => {
     if (typeof window === 'undefined' || !plan) return;
 
     const isMobileDevice =
@@ -429,30 +429,64 @@ export function TourPlannerApp({
       /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 
     if (isMobileDevice) {
-      const title =
-        lang === 'bn' ? plan.destination.banglaName : plan.destination.name;
-      const rows = plan.days
-        .map((day) => {
-          const stopsHtml = day.stops
-            .map(
-              (s, idx) =>
-                `<li><strong>${idx + 1}. ${s.title}</strong> (${s.timeRange})<br/><small>${s.description}</small></li>`,
-            )
-            .join('');
-          return `<h3>${lang === 'bn' ? `দিন ${day.dayNumber}` : `Day ${day.dayNumber}`} — ${day.title}</h3><ul>${stopsHtml}</ul>`;
-        })
-        .join('');
+      try {
+        const { jsPDF } = await import('jspdf');
+        const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const margin = 40;
+        const maxWidth = pageWidth - margin * 2;
+        let y = 48;
 
-      const html = `<!doctype html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>${title} - GhureBerai</title><style>body{font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#1d1a1c;line-height:1.5}h1{margin-bottom:4px}h3{margin-top:20px;border-bottom:1px solid #e5e7eb;padding-bottom:4px}li{margin:8px 0}</style></head><body><h1>${title}</h1><p>${plan.days.length} ${lang === 'bn' ? 'দিন' : 'Days'}</p>${rows}</body></html>`;
-      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `ghureberai-${plan.destination.id}.html`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+        const addLine = (
+          text: string,
+          fontSize: number,
+          bold = false,
+          gapAfter = 6,
+        ) => {
+          doc.setFont('helvetica', bold ? 'bold' : 'normal');
+          doc.setFontSize(fontSize);
+          const lines = doc.splitTextToSize(text, maxWidth) as string[];
+          for (const line of lines) {
+            if (y > pageHeight - 48) {
+              doc.addPage();
+              y = 48;
+            }
+            doc.text(line, margin, y);
+            y += fontSize * 1.35;
+          }
+          y += gapAfter;
+        };
+
+        addLine(`GhureBerai - ${plan.destination.name}`, 18, true, 4);
+        addLine(
+          `${plan.days.length} ${plan.days.length === 1 ? 'Day' : 'Days'} · ${plan.destination.region}`,
+          11,
+          false,
+          14,
+        );
+
+        for (const day of plan.days) {
+          addLine(`Day ${day.dayNumber} - ${day.title}`, 13, true, 4);
+          day.stops.forEach((s, idx) => {
+            addLine(`${idx + 1}. ${s.title} (${s.timeRange})`, 11, true, 2);
+            if (s.description) {
+              addLine(s.description, 10, false, 6);
+            }
+          });
+          y += 6;
+        }
+
+        doc.save(`ghureberai-${plan.destination.id}.pdf`);
+        showToast(
+          lang === 'bn'
+            ? 'পিডিএফ ডাউনলোড সম্পন্ন হয়েছে!'
+            : 'PDF downloaded!',
+        );
+        return;
+      } catch {
+        // Fallback to print if PDF generation fails
+      }
     }
 
     try {
@@ -774,15 +808,11 @@ export function TourPlannerApp({
                 onClick={() => navigateSection('home')}
                 className="flex min-w-0 items-center gap-2 text-left transition hover:opacity-85 sm:gap-3"
               >
-                <div
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-xs transition-colors sm:h-10 sm:w-10 ${
-                    isHeroTransparentNav
-                      ? 'bg-white/15 text-white ring-1 ring-white/30 backdrop-blur-sm'
-                      : 'bg-[#1d1a1c] text-white'
-                  }`}
-                >
-                  <Compass className="h-4 w-4 sm:h-5 sm:w-5" />
-                </div>
+                <img
+                  src="/images/ghureberai-logo.svg"
+                  alt="GhureBerai Logo"
+                  className="h-8 w-8 shrink-0 rounded-xl shadow-xs sm:h-10 sm:w-10"
+                />
                 <div className="min-w-0">
                   <h1
                     className={`truncate text-lg font-normal tracking-tight sm:text-2xl ${
